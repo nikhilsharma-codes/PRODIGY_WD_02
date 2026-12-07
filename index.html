@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stopwatch</title>
+  <meta name="description" content="Chrono is a simple, accurate stopwatch with lap tracking.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="assets/images/favicon.svg" alt="" width="36" height="36">
+      <h1>Stopwatch</h1>
+    </div>
+    <p class="subtitle">Precision in Every Second</p>
+  </header>
+
+  <main class="app">
+    <section class="panel stopwatch" aria-label="Stopwatch">
+      <p class="status" id="status" data-state="ready" role="status"><span class="dot"></span><span id="statusText">Ready</span></p>
+
+      <div class="timer" id="timer" aria-live="off">00:00:00:00</div>
+      <p class="timer-key" aria-hidden="true">hours · minutes · seconds · hundredths</p>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="startBtn">Start</button>
+        <button class="btn btn-secondary" id="pauseBtn" disabled>Pause</button>
+        <button class="btn btn-accent" id="lapBtn" disabled>Lap</button>
+        <button class="btn btn-ghost" id="resetBtn" disabled>Reset</button>
+      </div>
+      <p class="hint">Shortcuts: <kbd>Space</kbd> start / pause &nbsp; <kbd>L</kbd> lap &nbsp; <kbd>R</kbd> reset</p>
+
+      <dl class="stats">
+        <div><dt>Laps</dt><dd id="statCount">0</dd></div>
+        <div><dt>Fastest</dt><dd id="statFast">--</dd></div>
+        <div><dt>Slowest</dt><dd id="statSlow">--</dd></div>
+        <div><dt>Average</dt><dd id="statAvg">--</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel laps" aria-labelledby="lapHeading">
+      <div class="laps-head">
+        <h2 id="lapHeading">Lap History</h2>
+        <span class="count" id="lapCount">0 laps</span>
+      </div>
+      <div class="lap-cols" aria-hidden="true"><span>Lap</span><span>Lap time</span><span>Difference</span><span>Total</span></div>
+      <p class="empty" id="emptyState">No laps yet. Start the stopwatch, then press Lap to record a split.</p>
+      <ol class="lap-list" id="lapList"></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> Stopwatch. A simple stopwatch with lap tracking, built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
